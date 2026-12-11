@@ -18,7 +18,9 @@ class SourceFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'key' => fake()->unique()->slug(1),
+            'name' => fake()->company(),
+            'enabled' => true,
         ];
     }
 }

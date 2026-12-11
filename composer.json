@@ -61,6 +61,11 @@
         "lint:check": [
             "pint --parallel --test"
         ],
+        "check": [
+            "pint --parallel --test",
+            "@analyse",
+            "@php artisan test"
+        ],
         "ci:check": [
             "Composer\\Config::disableProcessTimeout",
             "npm run check",
@@ -94,7 +99,8 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
-        ]
+        ],
+        "analyse": "phpstan analyse --memory-limit=1G"
     },
     "extra": {
         "laravel": {

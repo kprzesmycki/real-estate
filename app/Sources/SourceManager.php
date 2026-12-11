@@ -22,6 +22,14 @@ class SourceManager extends Manager
         return $adapter;
     }
 
+    /**
+     * @return list<string>
+     */
+    public function keys(): array
+    {
+        return ['otodom'];
+    }
+
     public function createOtodomDriver(): SourceAdapter
     {
         return $this->container->make(OtodomAdapter::class);
